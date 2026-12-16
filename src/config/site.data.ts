@@ -47,7 +47,7 @@ export const site = {
   tagline: 'Detecting threats, hunting through logs, and turning raw data into decisions.',
   description: [
     'Final-year Computer Science student at Makerere University, focused on cybersecurity, security operations and threat detection.',
-    'I work through SIEM log analysis and incident response exercises, documenting findings while building my understanding of cloud security and AI security.',
+    'I work through SIEM log analysis and incident response exercises, turning raw data into clear Power BI dashboards while building my understanding of cloud security and AI security.',
   ],
   status: 'ONLINE',
   systemStatus: 'SECURE',
@@ -62,13 +62,14 @@ export const site = {
   // browser can discover it from the preload in index.html without waiting for
   // the JS bundle to execute. Kept in sync with the preload's imagesrcset.
   avatarUrl: '/portifolio_image.jpg',
-  bio: "I'm a final-year Computer Science student at Makerere University with a focus on cybersecurity. Most of my time goes into security operations, threat detection and SIEM log analysis, breaking noisy data down until the real signal shows up.",
+  bio: "I'm a final-year Computer Science student at Makerere University with a focus on cybersecurity. Most of my time goes into security operations, threat detection and SIEM log analysis, breaking noisy data down until the real signal shows up. I also use Power BI to turn that data into clear dashboards that make findings easy to act on.",
   focus: [
     'Cybersecurity',
     'Security Operations (SOC)',
     'Threat Detection & Incident Response',
     'SIEM & Log Analysis',
     'Network Security',
+    'Power BI & Data Visualization',
   ],
   otherFocus: ['Cloud Security', 'AI Security'],
   strengths: [
@@ -80,6 +81,8 @@ export const site = {
     'Quick Learner',
     'Team Player',
     'Cross-functional Collaboration',
+    'Power BI',
+    'Power Automate',
   ],
   currentlyLearning: [
     'SIEM',
