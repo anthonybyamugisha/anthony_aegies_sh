@@ -17,6 +17,11 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>YOUR_SITE_URL/achievements</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>YOUR_SITE_URL/contact</loc>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
