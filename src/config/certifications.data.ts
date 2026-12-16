@@ -9,6 +9,7 @@ export interface Certification {
   year: string;
   focus: string[];
   credentialUrl?: string;
+  pdfUrl?: string;
 }
 
 export interface TimelineEntry {
@@ -25,6 +26,35 @@ export interface TimelineEntry {
 
 export const certifications: Certification[] = [
   {
+    name: 'CompTIA Security+ Cert Prep',
+    code: 'SY0-708',
+    issuer: 'LinkedIn Learning',
+    status: 'CERTIFIED',
+    year: 'Jul 2026',
+    focus: [
+      'Security fundamentals and threats',
+      'Risk management and governance',
+      'Technologies and operations',
+    ],
+    credentialUrl:
+      'https://www.linkedin.com/learning/certificates/e810450c8b822e6a2ddae11d1197589c95252e28417db90e4b4a735156715e21?trk=share_certificate&contentTrackingId=J0r8DU0FTB61z%2BtyIV96MQ%3D%3D&viewName=premium-nav-upsell-text&upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product',
+  },
+  {
+    name: 'Introduction to Networks',
+    code: '',
+    issuer: 'Cisco Networking Academy',
+    status: 'CERTIFIED',
+    year: 'Sep 2025',
+    focus: [
+      'Network fundamentals and topologies',
+      'OSI and TCP/IP models',
+      'IP addressing and subnetting',
+      'Basic configuration and troubleshooting',
+    ],
+    credentialUrl:
+      'https://www.netacad.com/certificates?issuanceId=64f07ace-4814-4b0a-8b7f-13235bd9664b',
+  },
+  {
     name: 'Cyber Security Awareness',
     code: '',
     issuer: 'HP LIFE',
@@ -37,14 +67,6 @@ export const certifications: Certification[] = [
       'Reporting and responding to incidents',
     ],
     credentialUrl: 'https://www.life-global.org/certificate/77e706b5-db7c-4e99-a88f-bd06da957af3',
-  },
-  {
-    name: 'Online Security and Privacy',
-    code: '',
-    issuer: 'DisasterReady',
-    status: 'CERTIFIED',
-    year: 'Jul 2026',
-    focus: ['Data privacy', 'Risk management', 'Online safety and threat awareness'],
   },
   {
     name: 'Cyber Security in Finance',
@@ -62,18 +84,42 @@ export const certifications: Certification[] = [
       'https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI1NjQ0IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA0Njk2OTVfOTE4MzE1OV8xNzg0MDQ5MzQ1MTQxLnBuZyIsInVzZXJuYW1lIjoiQllBTVVHSVNIQSBBTlRIT05ZIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2F10469695_9183159_1784049345141.png&_branch_match_id=1609108511893625612&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2BMzE81tfRw9jNJsq8rSk1LLSrKzEuPTyrKLy9OLbL1yczLTk3xzAMAdwyMMj8AAAA%3D',
   },
   {
-    name: 'CompTIA Security+ Cert Prep',
-    code: 'SY0-708',
-    issuer: 'LinkedIn Learning',
+    name: 'Soft Skills',
+    code: 'CERT-000000000252',
+    issuer: 'BrighterMonday',
     status: 'CERTIFIED',
-    year: 'Jul 2026',
+    year: '2026',
     focus: [
-      'Security fundamentals and threats',
-      'Risk management and governance',
-      'Technologies and operations',
+      'Communication and interpersonal skills',
+      'Teamwork and collaboration',
+      'Time management and professionalism',
+      'Problem solving and adaptability',
     ],
     credentialUrl:
-      'https://www.linkedin.com/learning/certificates/e810450c8b822e6a2ddae11d1197589c95252e28417db90e4b4a735156715e21?trk=share_certificate&contentTrackingId=J0r8DU0FTB61z%2BtyIV96MQ%3D%3D&viewName=premium-nav-upsell-text&upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product',
+      'https://www.brightermonday.co.ug/certificate/542832be-408f-41dc-8e96-6647f25f62be',
+  },
+  {
+    name: 'Intro to Splunk',
+    code: '',
+    issuer: 'Splunk',
+    status: 'CERTIFIED',
+    year: '2026',
+    focus: [
+      'Splunk interface and core concepts',
+      'Searching and reporting basics',
+      'Data ingestion fundamentals',
+      'Dashboards and knowledge objects',
+    ],
+    credentialUrl:
+      'https://education.splunk.com/Saba/Web_spf/NA10P2PRD105/app/me/learningeventdetail/cours000000000003416?regId=regdw000000001836950&context=user&learnerId=persn000000001556446&returnurl=catalog%2Fsearch%3FsearchText%3D%22Intro%20to%20Splunk%22%2526selectedTab%3DLEARNINGEVENT%2526_gl%3D1*158fsp1*_gcl_au*ODA0NDcyODEyLjE3OTQ1ODc3Nzc2OS4xNzk0NTg3Nzc5.*FPAU*ODA0NDcyODEyLjE3OTQ1ODc3Nzc2OS4xNzk0NTg3Nzc5.*_ga*NTQ2NzMyNzg3LjE3OTQ1ODc3NzA.*_ga_5EPM2P39FV*czE3OTc0MzYyNTMkbzQkZzEkdDE3OTc0MzY1OTgkajQzJGwwJGg3NzQxMzQ0NTk.*_fplc*YmlOJTJGSFdpZUVwWmdPSVNMZ0hQUmx2NVJSQkxCc3NKQXdkRDF6b3VJb0V4QXhycjJTZ0NCYkFWdE9OS0x1aXlGa3BrQlczWVRJbTRJczZCcFZCOTcwMWNobFVPQzRyOFFFYzI0MllDR1Nua1FQVWsxJTJGV3V4QlpoTXppM1pTZyUzRCUzRA..%2526filter%3D%7B%7D',
+  },
+  {
+    name: 'Online Security and Privacy',
+    code: '',
+    issuer: 'DisasterReady',
+    status: 'CERTIFIED',
+    year: 'Jul 2026',
+    focus: ['Data privacy', 'Risk management', 'Online safety and threat awareness'],
   },
   {
     name: 'Introduction to ITIL® V4',
@@ -119,21 +165,6 @@ export const certifications: Certification[] = [
     credentialUrl: 'https://www.oneroadmap.io/skills/sql/certificate/CERT-C4BDD367',
   },
   {
-    name: 'Introduction to Networks',
-    code: '',
-    issuer: 'Cisco Networking Academy',
-    status: 'CERTIFIED',
-    year: 'Sep 2025',
-    focus: [
-      'Network fundamentals and topologies',
-      'OSI and TCP/IP models',
-      'IP addressing and subnetting',
-      'Basic configuration and troubleshooting',
-    ],
-    credentialUrl:
-      'https://www.netacad.com/certificates?issuanceId=64f07ace-4814-4b0a-8b7f-13235bd9664b',
-  },
-  {
     name: 'Data Science and Analytics',
     code: '',
     issuer: 'HP',
@@ -156,12 +187,20 @@ export const certifications: Certification[] = [
     focus: ['Security fundamentals', 'Threat management', 'Security operations'],
   },
   {
-    name: 'Google Cybersecurity Professional',
+    name: 'CompTIA CySA+',
     code: '',
-    issuer: 'Google',
+    issuer: 'CompTIA',
     status: 'PLANNED',
     year: '2026',
-    focus: ['SOC fundamentals', 'Incident response', 'Risk management'],
+    focus: ['Security operations', 'Threat and vulnerability management', 'Incident response'],
+  },
+  {
+    name: 'Splunk Core Certified User',
+    code: '',
+    issuer: 'Splunk',
+    status: 'PLANNED',
+    year: '2026',
+    focus: ['Splunk search fundamentals', 'Data indexing and field extraction', 'Dashboards and reports'],
   },
 ];
 

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Award, FileCheck2, Clock3, CalendarDays, ArrowUpRight } from 'lucide-react';
+import { Award, FileCheck2, FileText, Clock3, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
@@ -135,6 +135,17 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
                         <Clock3 className="w-3.5 h-3.5" strokeWidth={1.5} />
                         in progress
                       </span>
+                    )}
+                    {certification.pdfUrl && (
+                      <a
+                        href={certification.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-1.5 text-neon/80 transition-colors hover:text-neon"
+                      >
+                        <FileText className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        view certificate
+                      </a>
                     )}
                     {certification.credentialUrl && (
                       <a
