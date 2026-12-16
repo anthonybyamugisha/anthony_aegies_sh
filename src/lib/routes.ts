@@ -3,7 +3,6 @@ export const routePreload: Record<string, () => Promise<unknown>> = {
   '/projects': () => import('../pages/ProjectsPage'),
   '/skills': () => import('../pages/SkillsPage'),
   '/certs': () => import('../pages/CertsPage'),
-  '/blog': () => import('../pages/BlogPage'),
   '/contact': () => import('../pages/ContactPage'),
 };
 

@@ -18,6 +18,7 @@ export interface TimelineEntry {
   description?: string;
   icon: LucideIcon;
   grade?: string;
+  gradeNote?: string;
   skills?: string[];
   skillsNote?: string;
 }
@@ -166,12 +167,13 @@ export const certifications: Certification[] = [
 
 export const education: TimelineEntry[] = [
   {
-    title: "Bachelor's degree, Computer Science",
+    title: 'Bachelor of Science in Computer Science',
     organization: 'Makerere University',
     period: 'Aug 2024 - May 2027',
     description:
       'Final-year undergraduate specialising in cybersecurity, with hands-on work in security operations, threat detection and SIEM log analysis.',
     icon: GraduationCap,
+    grade: 'First Class Standing',
     skills: ['Cryptology', 'Coding Theory', 'Data Structures', 'Git and Github'],
     skillsNote: '+21 skills',
   },
@@ -179,9 +181,10 @@ export const education: TimelineEntry[] = [
     title: 'Uganda Advanced Certificate of Education',
     organization: 'Buddo Secondary School',
     period: 'Feb 2021 - Nov 2023',
-    description: 'Physics, Economics and Mathematics.',
+    description: 'Physics, Economics and Mathematics (PEM).',
     icon: School,
     grade: '20 points out of 20',
+    gradeNote: 'Distinctions only',
     skills: ['Communication', 'Time Management'],
     skillsNote: '+4 skills',
   },
@@ -215,7 +218,7 @@ export const experience: ExperienceEntry[] = [
     type: 'Internship',
     period: 'Jun 2026 - Aug 2026',
     duration: '3 mos',
-    location: 'Kampala, Central Region, Uganda',
+    location: 'Mapeera Main Branch, Kampala, Uganda',
     mode: 'On-site',
     description:
       'Information security assurance internship working on cybersecurity monitoring, analysis and reporting.',

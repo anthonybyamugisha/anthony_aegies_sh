@@ -4,7 +4,6 @@ import {
   FolderGit2,
   Cpu,
   Award,
-  FileText,
   Mail,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -22,7 +21,6 @@ export const navLinks: NavLink[] = [
   { to: '/projects', label: 'Projects', icon: FolderGit2 },
   { to: '/skills', label: 'Skills', icon: Cpu },
   { to: '/certs', label: 'Certs', icon: Award },
-  { to: '/blog', label: 'Blog', icon: FileText },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];
 

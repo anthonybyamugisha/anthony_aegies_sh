@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, FolderOpen } from 'lucide-react';
+import { Github, ExternalLink } from 'lucide-react';
 import type { Project } from '../../config/projects.data';
 
 interface ProjectCardProps {
@@ -40,9 +40,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         ))}
       </div>
 
-      <div className="pt-4 border-t border-neon/10 flex items-center gap-3">
-        {links.length > 0 ? (
-          links.map(({ href, label, Icon }) => (
+      {links.length > 0 && (
+        <div className="pt-4 border-t border-neon/10 flex items-center gap-3">
+          {links.map(({ href, label, Icon }) => (
             <a
               key={label}
               href={href}
@@ -54,14 +54,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
               {href === project.github ? 'source' : 'live'}
             </a>
-          ))
-        ) : (
-          <span className="flex items-center gap-1.5 text-[11px] text-gray-700">
-            <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
-            private / not published
-          </span>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </motion.article>
   );
 };

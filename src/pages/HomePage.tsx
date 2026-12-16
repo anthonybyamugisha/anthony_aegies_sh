@@ -10,7 +10,7 @@ const HomePage = () => {
     <>
       <Hero />
       <About />
-      <Projects limit={2} />
+      <Projects limit={2} showViewAll />
       <Skills />
       <Certifications limit={4} showFilters />
       <Contact index="05" />

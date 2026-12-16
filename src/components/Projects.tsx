@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import ProjectCard from './ui/ProjectCard';
+import Reveal from './ui/Reveal';
 import { projects, allTags } from '../config/projects.data';
 
 interface ProjectsProps {
   limit?: number;
   showFilters?: boolean;
   showHeading?: boolean;
+  showViewAll?: boolean;
   index?: string;
 }
 
@@ -17,20 +20,23 @@ const Projects = ({
   limit,
   showFilters = false,
   showHeading = true,
+  showViewAll = false,
   index = '02',
 }: ProjectsProps) => {
   const [activeTag, setActiveTag] = useState(ALL);
 
   const tags = useMemo(() => [ALL, ...allTags], []);
 
-  const filtered = useMemo(() => {
-    const matched =
+  const matched = useMemo(
+    () =>
       activeTag === ALL
         ? projects
-        : projects.filter((project) => project.tags.includes(activeTag));
+        : projects.filter((project) => project.tags.includes(activeTag)),
+    [activeTag],
+  );
 
-    return limit ? matched.slice(0, limit) : matched;
-  }, [activeTag, limit]);
+  const filtered = limit ? matched.slice(0, limit) : matched;
+  const hiddenCount = showViewAll ? matched.length - filtered.length : 0;
 
   return (
     <section id="projects" className="py-24">
@@ -89,6 +95,26 @@ const Projects = ({
               <p className="text-neon text-xs mb-2">&gt;_ no records</p>
               <p className="text-sm text-gray-600">Nothing filed under this tag yet.</p>
             </div>
+          )}
+
+          {hiddenCount > 0 && (
+            <Reveal delay={0.16}>
+              <div className="mt-10 flex flex-col items-center gap-3">
+                <Link
+                  to="/projects"
+                  className="group inline-flex items-center gap-2 border border-neon/40 px-5 py-2.5 text-xs uppercase tracking-wide text-neon transition-all duration-300 hover:border-neon hover:bg-neon/10 hover:shadow-neon"
+                >
+                  view all {projects.length} projects
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+                <p className="text-[11px] text-gray-700 tabular-nums">
+                  +{hiddenCount} more on the projects page
+                </p>
+              </div>
+            </Reveal>
           )}
         </div>
       </div>

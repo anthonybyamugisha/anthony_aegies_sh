@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { registerThemeApplier, setTheme, type Theme } from '../../lib/theme';
 import MatrixRain from './MatrixRain';
 
-const TOTAL_MS = 680;
+// Keep in sync with the zig-sweep / zig-bob durations in index.css.
+const TOTAL_MS = 1000;
 const SWAP_MS = Math.round(TOTAL_MS * 0.5);
 
 const BAND_AMP = 7;
@@ -98,14 +99,14 @@ const ThemeTransition = () => {
             className="theme-fx-bars"
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.45, 0.12, 0] }}
-            transition={{ duration: 0.5, times: [0, 0.3, 0.6, 1], ease: 'easeOut' }}
+            transition={{ duration: 0.73, times: [0, 0.3, 0.6, 1], ease: 'easeOut' }}
           />
 
           <motion.div
             className="theme-fx-flash"
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.5, 0] }}
-            transition={{ duration: 0.36, times: [0, 0.4, 1], ease: 'easeOut' }}
+            transition={{ duration: 0.53, times: [0, 0.4, 1], ease: 'easeOut' }}
           />
         </motion.div>
       )}

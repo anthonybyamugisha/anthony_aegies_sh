@@ -41,9 +41,9 @@ const EMAILJS_ID_ISSUES: string[] = [
   EMAILJS_TEMPLATE_ID !== '' && !EMAILJS_TEMPLATE_ID.startsWith('template_')
     ? `VITE_EMAILJS_TEMPLATE_ID ("${EMAILJS_TEMPLATE_ID}") does not start with "template_".`
     : '',
-  EMAILJS_PUBLIC_KEY !== '' && EMAILJS_PUBLIC_KEY.length < 40
+  EMAILJS_PUBLIC_KEY !== '' && EMAILJS_PUBLIC_KEY.length < 12
     ? `VITE_EMAILJS_PUBLIC_KEY is only ${EMAILJS_PUBLIC_KEY.length} characters; ` +
-      'EmailJS public keys are around 64. Copy the whole key from EmailJS > Account.'
+      'copy the whole key from EmailJS > Account.'
     : '',
 ].filter(Boolean);
 
@@ -127,7 +127,8 @@ const Contact = ({ index = '07' }: ContactProps) => {
       setSubmitStatus('success');
       setValues({ name: '', email: '', message: '' });
       formRef.current.reset();
-    } catch {
+    } catch (error) {
+      console.error('[contact] EmailJS send failed:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);

@@ -6,6 +6,7 @@ import {
   Briefcase,
   CalendarDays,
   MapPin,
+  Cloud,
 } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import SectionNav from './ui/SectionNav';
@@ -40,13 +41,51 @@ const About = () => {
                   ))}
                 </ul>
 
+                <p className="hud-label mt-6 mb-3">// other focal points</p>
+                <ul className="space-y-2">
+                  {site.otherFocus.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-gray-400">
+                      <span className="text-neon">&gt;</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
                 <p className="hud-label mt-6 mb-3">// currently learning</p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-col items-start gap-2">
                   {site.currentlyLearning.map((item) => (
                     <span key={item} className="tag border-neon/30 text-neon/90">
                       {item}
                     </span>
                   ))}
+                </div>
+
+                <div className="mt-3">
+                  <span className="tag inline-flex items-center gap-1.5 border-neon/30 text-neon/90">
+                    <Cloud className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                    {site.cloudTrack.parent}
+                  </span>
+                  <ul className="ml-3">
+                    {site.cloudTrack.branches.map((branch, i) => {
+                      const isLast = i === site.cloudTrack.branches.length - 1;
+                      return (
+                        <li key={branch} className="relative py-1 pl-6">
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-0 w-px bg-neon/30"
+                            style={{ height: isLast ? '50%' : '100%' }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-1/2 h-px w-4 bg-neon/30"
+                          />
+                          <span className="tag border-neon/30 text-neon/90">
+                            {branch}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               </div>
             </Reveal>
@@ -87,7 +126,14 @@ const About = () => {
                         {entry.grade && (
                           <p className="mt-3 flex items-center gap-1.5 text-xs text-neon/80">
                             <Award className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
-                            {entry.grade}
+                            <span>
+                              {entry.grade}
+                              {entry.gradeNote && (
+                                <span className="mt-0.5 block text-[11px] text-gray-500">
+                                  {entry.gradeNote}
+                                </span>
+                              )}
+                            </span>
                           </p>
                         )}
 

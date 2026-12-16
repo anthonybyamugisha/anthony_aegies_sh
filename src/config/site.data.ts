@@ -5,7 +5,7 @@ import {
   Phone,
   MessageCircle,
   FolderGit2,
-  FileText,
+  User,
   Download,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -42,12 +42,12 @@ export const site = {
   firstName: 'Anthony',
   username: 'anthony',
   brand: 'Anthony Aegies',
-  role: 'Cyber Security Enthusiast',
+  role: 'Junior SOC Analyst',
   greeting: "Hello, I'm",
   tagline: 'Detecting threats, hunting through logs, and turning raw data into decisions.',
   description: [
     'Final-year Computer Science student at Makerere University, focused on cybersecurity, security operations and threat detection.',
-    'I work through SIEM log analysis and incident response exercises, documenting findings the way a SOC analyst would.',
+    'I work through SIEM log analysis and incident response exercises, documenting findings while building my understanding of cloud security and AI security.',
   ],
   status: 'ONLINE',
   systemStatus: 'SECURE',
@@ -62,7 +62,7 @@ export const site = {
   // browser can discover it from the preload in index.html without waiting for
   // the JS bundle to execute. Kept in sync with the preload's imagesrcset.
   avatarUrl: '/portifolio_image.jpg',
-  bio: "I'm a final-year Computer Science student at Makerere University with a focus on cybersecurity. Most of my time goes into security operations, threat detection and SIEM log analysis — breaking noisy data down until the real signal shows up, then documenting what I found so someone else can act on it.",
+  bio: "I'm a final-year Computer Science student at Makerere University with a focus on cybersecurity. Most of my time goes into security operations, threat detection and SIEM log analysis, breaking noisy data down until the real signal shows up.",
   focus: [
     'Cybersecurity',
     'Security Operations (SOC)',
@@ -70,6 +70,7 @@ export const site = {
     'SIEM & Log Analysis',
     'Network Security',
   ],
+  otherFocus: ['Cloud Security', 'AI Security'],
   strengths: [
     'Security Analysis',
     'Threat Investigation',
@@ -77,6 +78,7 @@ export const site = {
     'Data Analysis',
     'Data-driven Decision Making',
     'Quick Learner',
+    'Team Player',
     'Cross-functional Collaboration',
   ],
   currentlyLearning: [
@@ -84,7 +86,12 @@ export const site = {
     'Threat Hunting',
     'Digital Forensics',
     'Applied AI for Cybersecurity',
+    'Cryptology And Coding Theory',
   ],
+  cloudTrack: {
+    parent: 'Cloud Computing',
+    branches: ['AWS', 'Azure'],
+  },
   socials: [
     {
       label: 'GitHub',
@@ -189,6 +196,6 @@ export const heroCtas: HeroCta[] = [
   { label: 'View Projects', to: '/projects', icon: FolderGit2, variant: 'primary' },
   hasResume
     ? { label: 'Download Resume', to: '', href: site.resumeUrl, icon: Download, variant: 'outline' }
-    : { label: 'Read the Blog', to: '/blog', icon: FileText, variant: 'outline' },
+    : { label: 'About Me', to: '/about', icon: User, variant: 'outline' },
   { label: 'Get in Touch', to: '/contact', icon: Mail, variant: 'muted' },
 ];

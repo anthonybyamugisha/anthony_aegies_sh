@@ -337,14 +337,14 @@
     height: 124%;
     background: rgb(var(--c-bg));
     will-change: transform;
-    animation: zig-sweep 680ms linear forwards;
+    animation: zig-sweep 1000ms linear forwards;
   }
 
   .theme-fx-zig-inner {
     position: absolute;
     inset: 0;
     will-change: transform;
-    animation: zig-bob 680ms steps(1, end) forwards;
+    animation: zig-bob 1000ms steps(1, end) forwards;
   }
 
   .theme-fx-flash {

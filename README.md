@@ -27,7 +27,7 @@ pages themselves contain no hardcoded personal details.
 - **Matrix rain renderer** — dual-canvas (`src/components/layout/MatrixRain.tsx`) with independent
   per-column speed, glyph size, trail length, brightness and blur, DPR-aware, paused on tab blur.
 - **Reveal-on-scroll** throughout, plus a dedicated contact panel, tag filtering on `/projects`,
-  status filtering on certifications, skills proficiency bars, and a Hashnode-backed blog.
+  status filtering on certifications and skills proficiency bars.
 - **Certification filtering** — `all` / `completed` / `in progress` / `planned` tabs with live counts,
   on both the home page and `/certs`. The home page limits the grid to four cards and links out to
   `/certs` for the rest; the limit applies *after* filtering, so the "view all" link disappears when
@@ -54,7 +54,6 @@ still happen; only the movement goes away.
 | Framer Motion 11 | Page, overlay and scroll-reveal animation |
 | lucide-react | Icons |
 | EmailJS | Contact form delivery |
-| graphql-request | Hashnode blog queries |
 
 ## Getting started
 
@@ -92,8 +91,6 @@ cp .env.example .env
 | --- | --- | --- |
 | `VITE_EMAILJS_SERVICE_ID` | EmailJS service | Contact panel shows an offline notice with a `mailto:` fallback instead of the form || `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template | as above |
 | `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key | as above |
-| `VITE_HASHNODE_HOST` | Hashnode GraphQL endpoint | Blog page shows a prompt to set the variable |
-| `VITE_HASHNODE_TOKEN` | Hashnode API token | as above |
 
 Never commit `.env` — it is already in `.gitignore`.
 
@@ -159,7 +156,7 @@ public/
 
 ## Routes
 
-`/` · `/about` · `/projects` · `/skills` · `/certs` · `/blog` · `/contact` · `*` (404)
+`/` · `/about` · `/projects` · `/skills` · `/certs` · `/contact` · `*` (404)
 
 The home page renders every section; the remaining routes render a single section each.
 
