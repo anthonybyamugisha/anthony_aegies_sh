@@ -89,7 +89,7 @@ cp .env.example .env
 
 | Variable | Purpose | If unset |
 | --- | --- | --- |
-| `VITE_EMAILJS_SERVICE_ID` | EmailJS service | Contact panel shows an offline notice with a `mailto:` fallback instead of the form || `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template | as above |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service | Falls back to the public EmailJS identifiers in `Contact.tsx` || `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template | as above |
 | `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key | as above |
 
 Never commit `.env` — it is already in `.gitignore`.

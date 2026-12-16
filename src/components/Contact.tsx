@@ -20,9 +20,24 @@ interface FormValues {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
-const EMAILJS_SERVICE_ID = String(import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '');
-const EMAILJS_TEMPLATE_ID = String(import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? '');
-const EMAILJS_PUBLIC_KEY = String(import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? '');
+// Public EmailJS identifiers (safe to ship in the client bundle). The Azure
+// workflow already injects the same values; these defaults keep hosts such as
+// AWS Amplify working when build-time env vars are not configured there.
+const EMAILJS_DEFAULTS = {
+  serviceId: 'service_rycu36h',
+  templateId: 'template_2w21v8p',
+  publicKey: 'ie3hEh4i4PXR0vJSZ',
+};
+
+const EMAILJS_SERVICE_ID = String(
+  import.meta.env.VITE_EMAILJS_SERVICE_ID || EMAILJS_DEFAULTS.serviceId,
+);
+const EMAILJS_TEMPLATE_ID = String(
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || EMAILJS_DEFAULTS.templateId,
+);
+const EMAILJS_PUBLIC_KEY = String(
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY || EMAILJS_DEFAULTS.publicKey,
+);
 
 const isEmailJsConfigured =
   EMAILJS_SERVICE_ID !== '' && EMAILJS_TEMPLATE_ID !== '' && EMAILJS_PUBLIC_KEY !== '';
