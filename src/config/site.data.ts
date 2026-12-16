@@ -90,6 +90,7 @@ export const site = {
     'Digital Forensics',
     'Applied AI for Cybersecurity',
     'Cryptology And Coding Theory',
+    'Active Directory',
   ],
   cloudTrack: {
     parent: 'Cloud Computing',
