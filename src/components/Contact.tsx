@@ -140,13 +140,13 @@ const Contact = ({ index = '07' }: ContactProps) => {
     : '';
 
   const field =
-    'w-full bg-base-800 border border-neon/15 px-4 py-3 text-sm text-gray-100 placeholder:text-gray-700 focus:outline-none focus:border-neon/60 focus:shadow-neon';
+    'w-full bg-base-800 border border-neon/15 px-4 py-3 text-base sm:text-sm text-gray-100 placeholder:text-gray-700 focus:outline-none focus:border-neon/60 focus:shadow-neon';
 
   return (
-    <section id="contact" className="py-24">
+    <section id="contact" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
-          <Reveal className="mb-12 flex flex-col items-center text-center">
+          <Reveal className="mb-10 sm:mb-12 flex flex-col items-center text-center">
             <p className="flex items-center gap-2 text-xs text-neon">
               <span className="text-gray-600">{index}</span>
               <span className="w-6 h-px bg-neon/40" />
@@ -154,7 +154,7 @@ const Contact = ({ index = '07' }: ContactProps) => {
               <span className="animate-blink">_</span>
             </p>
 
-            <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-gray-100">
+            <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-100">
               Get In Touch
             </h2>
 
@@ -164,7 +164,7 @@ const Contact = ({ index = '07' }: ContactProps) => {
             </p>
           </Reveal>
 
-          <div className="grid items-start gap-6 md:grid-cols-2">
+          <div className="grid items-start gap-5 sm:gap-6 md:grid-cols-2">
             <Reveal>
               <div className="hud-panel flex h-full flex-col">
                 <div className="flex items-center gap-3 border-b border-neon/10 px-5 py-3">
@@ -187,7 +187,7 @@ const Contact = ({ index = '07' }: ContactProps) => {
                       {...(isLocal(href)
                         ? {}
                         : { target: '_blank', rel: 'noopener noreferrer' })}
-                      className="group flex items-center gap-3 border-b border-neon/5 py-3.5 last:border-0"
+                      className="group flex min-h-[48px] items-center gap-3 border-b border-neon/5 py-3.5 last:border-0"
                     >
                       <span className="flex w-8 h-8 shrink-0 items-center justify-center border border-neon/20 text-neon transition-colors duration-300 group-hover:bg-neon/10">
                         <Icon className="w-4 h-4" strokeWidth={1.5} />
@@ -223,7 +223,7 @@ const Contact = ({ index = '07' }: ContactProps) => {
                   ref={formRef}
                   onSubmit={handleSubmit}
                   noValidate
-                  className="hud-panel p-6 space-y-4"
+                  className="hud-panel p-5 sm:p-6 space-y-4"
                 >
                   <div>
                     <label htmlFor="name" className="hud-label block mb-1.5">
@@ -320,7 +320,7 @@ const Contact = ({ index = '07' }: ContactProps) => {
                   </p>
                 </form>
               ) : (
-                <div className="hud-panel flex h-full flex-col p-6">
+                <div className="hud-panel flex h-full flex-col p-5 sm:p-6">
                   <div className="flex flex-1 flex-col justify-center gap-5">
                     <div className="flex items-start gap-3">
                       <AlertCircle

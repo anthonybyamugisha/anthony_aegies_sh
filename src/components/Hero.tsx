@@ -5,18 +5,21 @@ import { site, heroCtas, hasAvatar } from '../config/site.data';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[calc(100vh-3.5rem)] flex items-center py-20">
+    <section
+      id="about"
+      className="relative min-h-[calc(100vh-3.5rem)] min-h-[calc(100dvh-3.5rem)] flex items-center pt-14 pb-24 sm:py-20"
+    >
       <div className="px-6 sm:px-9 w-full">
-        <div className="mx-auto grid md:grid-cols-2 gap-14 items-center max-w-5xl">
+        <div className="mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center max-w-5xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative order-1 md:order-none mx-auto w-[16rem] sm:w-[19rem] shrink-0"
+            className="relative order-1 md:order-none mx-auto w-[15rem] sm:w-[19rem] shrink-0"
           >
             {hasAvatar && (
               <>
-                <div className="absolute -inset-8 rounded-full blur-3xl glow-portrait" />
+                <div className="absolute -inset-6 sm:-inset-8 rounded-full blur-3xl glow-portrait" />
 
                 <div className="relative">
                   <div className="absolute -inset-px rounded-full border border-neon/40 neon-glow" />
@@ -58,7 +61,7 @@ const Hero = () => {
               <span className="w-2 h-5 ml-0.5 inline-block bg-neon align-middle animate-blink" />
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-neon animate-glow tracking-tight leading-[1.05] mb-5 break-words">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-neon animate-glow tracking-tight leading-[1.05] mb-4 sm:mb-5 break-words">
               {site.name}
             </h1>
 
@@ -84,6 +87,7 @@ const Hero = () => {
                   href={cta.href}
                   icon={cta.icon}
                   variant={cta.variant}
+                  className="w-full sm:w-auto"
                 />
               ))}
             </div>

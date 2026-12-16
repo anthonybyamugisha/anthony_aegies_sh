@@ -9,7 +9,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-16 border-t border-neon/15">
+    <footer className="relative mt-12 sm:mt-16 border-t border-neon/15">
       <div className="px-6 sm:px-9 py-10">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between">
@@ -48,20 +48,20 @@ const Footer = () => {
             {site.location}
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-neon/10 pt-5 text-xs sm:flex-row">
-            <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <div className="mt-8 flex flex-col items-center gap-4 border-t border-neon/10 pt-5 text-xs sm:mt-10 sm:flex-row sm:justify-between sm:gap-3">
+            <nav className="flex flex-wrap justify-center gap-x-4 sm:gap-x-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="text-gray-600 transition-colors duration-200 hover:text-neon"
+                  className="inline-flex min-h-[40px] items-center text-gray-600 transition-colors duration-200 hover:text-neon"
                 >
                   {link.label.toLowerCase()}
                 </Link>
               ))}
             </nav>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <span className="flex items-center gap-2 text-neon/70">
                 <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse-dot" />
                 {site.systemStatus}

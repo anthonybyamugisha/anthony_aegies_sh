@@ -35,7 +35,7 @@ const ActionButton = ({
   type = 'button',
   disabled = false,
 }: ActionButtonProps) => {
-  const classes = `inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs tracking-wide
+  const classes = `inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-2 px-5 py-3 sm:py-2.5 text-xs tracking-wide
     uppercase transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none
     ${variantClass[variant]} ${className}`;
 

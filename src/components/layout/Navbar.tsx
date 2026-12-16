@@ -35,7 +35,7 @@ const Navbar = () => {
   const renderLink = (link: (typeof navLinks)[number], onNavigate?: () => void) => {
     const Icon = link.icon;
     const base =
-      'flex items-center gap-2 px-2 py-1.5 text-xs tracking-wide transition-colors duration-200';
+      'flex min-h-[44px] lg:min-h-0 items-center gap-2 px-2.5 py-2.5 lg:py-1.5 text-[13px] lg:text-xs tracking-wide transition-colors duration-200';
 
     if (isExternal(link.to)) {
       return (
@@ -46,7 +46,7 @@ const Navbar = () => {
           rel="noopener noreferrer"
           className={`${base} text-gray-500 hover:text-neon`}
         >
-          <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <Icon className="w-4 h-4 shrink-0 lg:w-3.5 lg:h-3.5" strokeWidth={1.5} />
           {link.label}
         </a>
       );
@@ -63,7 +63,7 @@ const Navbar = () => {
           `${base} ${isActive ? 'text-neon' : 'text-gray-500 hover:text-neon'}`
         }
       >
-        <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
+        <Icon className="w-4 h-4 shrink-0 lg:w-3.5 lg:h-3.5" strokeWidth={1.5} />
         {link.label}
       </NavLink>
     );
@@ -84,25 +84,27 @@ const Navbar = () => {
           </nav>
 
           <div className="hidden lg:flex items-center gap-4 shrink-0">
-            <span className="text-neon text-sm tabular-nums tracking-wider animate-flicker">
-              {clock}
-            </span>
-            <span className="w-px h-4 bg-neon/30" />
-            <span className="flex items-center gap-2 text-neon text-xs tracking-[0.2em]">
-              <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse-dot" />
-              {site.systemStatus}
-            </span>
+            <div className="hidden xl:flex items-center gap-4">
+              <span className="text-neon text-sm tabular-nums tracking-wider animate-flicker">
+                {clock}
+              </span>
+              <span className="w-px h-4 bg-neon/30" />
+              <span className="flex items-center gap-2 text-neon text-xs tracking-[0.2em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse-dot" />
+                {site.systemStatus}
+              </span>
+            </div>
             <ThemeToggle />
           </div>
 
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
-              className="text-neon p-1"
+              className="flex h-10 w-10 items-center justify-center text-neon"
             >
               {isOpen ? (
                 <X className="w-5 h-5" strokeWidth={1.5} />
@@ -121,9 +123,9 @@ const Navbar = () => {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden border-t border-neon/10 bg-base-800/95"
+            className="lg:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-neon/10 bg-base-800/95"
           >
-            <div className="px-6 sm:px-9 py-4 grid grid-cols-2 gap-1">
+            <div className="px-6 sm:px-9 py-4 grid grid-cols-2 gap-1.5">
               {navLinks.map((link) => renderLink(link, () => setIsOpen(false)))}
             </div>
 

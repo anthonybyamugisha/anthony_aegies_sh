@@ -6,7 +6,7 @@ import { proficiency, skillGroups, skillStats } from '../config/skills.data';
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-24">
+    <section id="skills" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
@@ -21,9 +21,9 @@ const Skills = () => {
             }
           />
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-8">
             <Reveal>
-              <div className="hud-panel p-6 h-full">
+              <div className="hud-panel p-5 sm:p-6 h-full">
                 <p className="hud-label mb-6">// proficiency</p>
                 <div className="space-y-5">
                   {proficiency.map((skill, index) => {
@@ -46,7 +46,7 @@ const Skills = () => {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="hud-panel p-6 h-full">
+              <div className="hud-panel p-5 sm:p-6 h-full">
                 <p className="hud-label mb-6">// stack</p>
                 <div className="space-y-5">
                   {skillGroups.map((group) => (

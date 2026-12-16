@@ -18,7 +18,7 @@ interface AchievementsProps {
 
 const Achievements = ({ index = '05' }: AchievementsProps) => {
   return (
-    <section id="achievements" className="py-24">
+    <section id="achievements" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
@@ -33,13 +33,13 @@ const Achievements = ({ index = '05' }: AchievementsProps) => {
             }
           />
 
-          <div className="space-y-16">
+          <div className="space-y-10 sm:space-y-16">
             {achievementCategories.map((category, categoryIndex) => {
               const CategoryIcon = category.icon;
               return (
                 <div key={category.id} id={category.id}>
                   <Reveal>
-                    <div className="mb-6 flex items-start gap-3">
+                    <div className="mb-5 sm:mb-6 flex items-start gap-3">
                       <CategoryIcon
                         className="mt-1 w-4 h-4 shrink-0 text-neon/70"
                         strokeWidth={1.5}
@@ -63,13 +63,13 @@ const Achievements = ({ index = '05' }: AchievementsProps) => {
                     </div>
                   </Reveal>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
                     {category.items.map((achievement, i) => {
                       const Icon = achievement.icon ?? Award;
                       return (
                         <Reveal key={achievement.title} delay={i * 0.08}>
-                          <article className="hud-panel hud-panel-hover flex h-full flex-col p-6">
-                            <div className="flex items-start justify-between gap-4 mb-4">
+                          <article className="hud-panel hud-panel-hover flex h-full flex-col p-5 sm:p-6">
+                            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4 mb-4">
                               <div className="flex items-start gap-3 min-w-0">
                                 <Icon
                                   className="mt-1 w-4 h-4 shrink-0 text-neon/70"
@@ -80,7 +80,7 @@ const Achievements = ({ index = '05' }: AchievementsProps) => {
                                 </h4>
                               </div>
                               {achievement.highlight && (
-                                <span className="shrink-0 border border-neon/40 px-2 py-1 text-[10px] tracking-[0.12em] text-neon">
+                                <span className="shrink-0 self-start border border-neon/40 px-2 py-1 text-[10px] tracking-[0.12em] text-neon">
                                   {achievement.highlight}
                                 </span>
                               )}
@@ -112,7 +112,7 @@ const Achievements = ({ index = '05' }: AchievementsProps) => {
             })}
           </div>
 
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             <SectionNav
               prev={{ label: 'Certs', to: '/certs' }}
               next={{ label: 'Contact', to: '/contact' }}

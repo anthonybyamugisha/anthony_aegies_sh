@@ -37,7 +37,7 @@ const SectionNav = ({ prev, next }: SectionNavProps) => {
     );
 
     const className =
-      'group flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-gray-600 transition-colors duration-200 hover:text-neon';
+      'group flex min-h-[44px] items-center gap-2 text-xs uppercase tracking-[0.15em] text-gray-600 transition-colors duration-200 hover:text-neon';
 
     // hash links use a plain anchor so the browser handles native smooth scrolling
     return link.to.startsWith('#') ? (
@@ -54,7 +54,7 @@ const SectionNav = ({ prev, next }: SectionNavProps) => {
   return (
     <nav
       aria-label="Section navigation"
-      className="flex items-center justify-between gap-4 border-y border-neon/10 py-3"
+      className="flex items-center justify-between gap-3 sm:gap-4 border-y border-neon/10 py-1.5 sm:py-3"
     >
       {render(prev, 'prev')}
       {render(next, 'next')}

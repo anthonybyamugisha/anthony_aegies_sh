@@ -39,11 +39,11 @@ const Projects = ({
   const hiddenCount = showViewAll ? matched.length - filtered.length : 0;
 
   return (
-    <section id="projects" className="py-24">
+    <section id="projects" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
           {showHeading && (
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neon/15 pb-4 mb-10">
+            <div className="flex flex-col items-start gap-2 border-b border-neon/15 pb-4 mb-8 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
               <div>
                 <p className="flex items-center gap-2 text-neon text-xs mb-2">
                   <FolderGit2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -60,7 +60,7 @@ const Projects = ({
           )}
 
           {showFilters && (
-            <div className="flex flex-wrap gap-2 mb-10">
+            <div className="flex flex-wrap gap-2 mb-8 sm:mb-10">
               {tags.map((tag) => {
                 const active = activeTag === tag;
                 return (
@@ -69,7 +69,7 @@ const Projects = ({
                     type="button"
                     onClick={() => setActiveTag(tag)}
                     aria-pressed={active}
-                    className={`px-3 py-1.5 text-[11px] tracking-wide border transition-all duration-300 ${
+                    className={`inline-flex min-h-[44px] sm:min-h-0 items-center px-3.5 py-2 sm:py-1.5 text-[11px] tracking-wide border transition-all duration-300 ${
                       active
                         ? 'bg-neon text-black border-neon font-semibold shadow-neon'
                         : 'bg-base-800 text-gray-500 border-neon/15 hover:text-neon hover:border-neon/50'
@@ -99,10 +99,10 @@ const Projects = ({
 
           {hiddenCount > 0 && (
             <Reveal delay={0.16}>
-              <div className="mt-10 flex flex-col items-center gap-3">
+              <div className="mt-8 sm:mt-10 flex flex-col items-center gap-3">
                 <Link
                   to="/projects"
-                  className="group inline-flex items-center gap-2 border border-neon/40 px-5 py-2.5 text-xs uppercase tracking-wide text-neon transition-all duration-300 hover:border-neon hover:bg-neon/10 hover:shadow-neon"
+                  className="group inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 border border-neon/40 px-5 py-2.5 text-center text-xs uppercase tracking-wide text-neon transition-all duration-300 hover:border-neon hover:bg-neon/10 hover:shadow-neon"
                 >
                   view all {projects.length} projects
                   <ArrowUpRight

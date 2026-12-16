@@ -11,8 +11,8 @@ interface SectionHeadingProps {
 
 const SectionHeading = ({ index, title, subtitle, icon: Icon, action }: SectionHeadingProps) => {
   return (
-    <Reveal className="mb-12">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neon/15 pb-4">
+    <Reveal className="mb-8 sm:mb-12">
+      <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4 border-b border-neon/15 pb-4">
         <div>
           <p className="flex items-center gap-2 text-neon text-xs mb-2">
             {Icon && <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />}

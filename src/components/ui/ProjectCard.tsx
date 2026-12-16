@@ -20,7 +20,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.08, duration: 0.5 }}
-      className="hud-panel hud-panel-hover p-6 flex flex-col"
+      className="hud-panel hud-panel-hover p-5 sm:p-6 flex flex-col"
     >
       <div className="flex items-start justify-between mb-5">
         <project.icon className="w-8 h-8 text-neon" strokeWidth={1.25} />

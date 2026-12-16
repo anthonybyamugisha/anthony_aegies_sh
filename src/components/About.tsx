@@ -16,7 +16,7 @@ import { education, experience } from '../config/certifications.data';
 
 const About = () => {
   return (
-    <section id="about" className="py-24">
+    <section id="about" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
@@ -26,9 +26,9 @@ const About = () => {
             subtitle="Who is typing behind this terminal."
           />
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             <Reveal>
-              <div className="hud-panel p-6 h-full">
+              <div className="hud-panel p-5 sm:p-6 h-full">
                 <p className="text-sm text-gray-400 leading-relaxed mb-6">{site.bio}</p>
 
                 <p className="hud-label mb-3">// focus areas</p>
@@ -90,9 +90,9 @@ const About = () => {
               </div>
             </Reveal>
 
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               <Reveal delay={0.08}>
-                <div className="hud-panel p-6">
+                <div className="hud-panel p-5 sm:p-6">
                   <p className="flex items-center gap-2 text-neon text-xs mb-5">
                     <GraduationCap className="w-4 h-4" strokeWidth={1.5} />
                     <span className="text-gray-600">/education</span>
@@ -156,7 +156,7 @@ const About = () => {
               </Reveal>
 
               <Reveal delay={0.16}>
-                <div className="hud-panel p-6">
+                <div className="hud-panel p-5 sm:p-6">
                   <p className="flex items-center gap-2 text-neon text-xs mb-5">
                     <Sparkles className="w-4 h-4" strokeWidth={1.5} />
                     <span className="text-gray-600">/strengths</span>
@@ -173,7 +173,7 @@ const About = () => {
             </div>
           </div>
 
-          <div className="mt-16">
+          <div className="mt-12 sm:mt-16">
             <SectionNav prev={{ label: 'About', to: '#about' }} />
 
             <SectionHeading
@@ -183,12 +183,12 @@ const About = () => {
               subtitle="Roles I have worked in, and what I was responsible for."
             />
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
               {experience.map((entry, index) => {
                 const Icon = entry.icon;
                 return (
                   <Reveal key={entry.title} delay={index * 0.08}>
-                    <div className="hud-panel hud-panel-hover flex h-full flex-col p-6">
+                    <div className="hud-panel hud-panel-hover flex h-full flex-col p-5 sm:p-6">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3 min-w-0">
                           <Icon
@@ -245,7 +245,7 @@ const About = () => {
               })}
             </div>
 
-            <div className="mt-12">
+            <div className="mt-10 sm:mt-12">
               <SectionNav next={{ label: 'Contact', to: '/contact' }} />
             </div>
           </div>

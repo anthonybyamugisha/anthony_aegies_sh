@@ -39,7 +39,7 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
   const hiddenCount = matched.length - shown.length;
 
   return (
-    <section id="certs" className="py-24">
+    <section id="certs" className="py-16 sm:py-24">
       <div className="px-6 sm:px-9">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
@@ -60,7 +60,7 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
           />
 
           {showFilters && (
-            <div className="mb-10 flex flex-wrap gap-2">
+            <div className="mb-8 sm:mb-10 flex flex-wrap gap-2">
               {FILTERS.map((filter) => {
                 const isActive = active === filter.value;
                 const count =
@@ -74,7 +74,7 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
                     type="button"
                     onClick={() => setActive(filter.value)}
                     aria-pressed={isActive}
-                    className={`px-3 py-1.5 text-[11px] tracking-wide border transition-all duration-300 ${
+                    className={`inline-flex min-h-[44px] sm:min-h-0 items-center px-3.5 py-2 sm:py-1.5 text-[11px] tracking-wide border transition-all duration-300 ${
                       isActive
                         ? 'bg-neon text-black border-neon font-semibold shadow-neon'
                         : 'bg-base-800 text-gray-500 border-neon/15 hover:text-neon hover:border-neon/50'
@@ -88,11 +88,11 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
             </div>
           )}
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
             {shown.map((certification, i) => (
               <Reveal key={certification.name} delay={i * 0.08}>
-                <div className="hud-panel hud-panel-hover p-6 h-full flex flex-col">
-                  <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="hud-panel hud-panel-hover p-5 sm:p-6 h-full flex flex-col">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4 mb-4">
                     <div>
                       <h3 className="text-gray-100 font-semibold leading-snug">
                         {certification.name}
@@ -103,7 +103,7 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 text-[9px] tracking-[0.15em] px-2 py-1 border ${
+                      className={`shrink-0 self-start text-[9px] tracking-[0.15em] px-2 py-1 border ${
                         statusClass[certification.status] ?? statusClass.PLANNED
                       }`}
                     >
@@ -176,10 +176,10 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
 
           {hiddenCount > 0 && (
             <Reveal delay={0.16}>
-              <div className="mt-10 flex flex-col items-center gap-3">
+              <div className="mt-8 sm:mt-10 flex flex-col items-center gap-3">
                 <Link
                   to="/certs"
-                  className="group inline-flex items-center gap-2 border border-neon/40 px-5 py-2.5 text-xs uppercase tracking-wide text-neon transition-all duration-300 hover:border-neon hover:bg-neon/10 hover:shadow-neon"
+                  className="group inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 border border-neon/40 px-5 py-2.5 text-center text-xs uppercase tracking-wide text-neon transition-all duration-300 hover:border-neon hover:bg-neon/10 hover:shadow-neon"
                 >
                   view all {certifications.length} certifications
                   <ArrowUpRight
