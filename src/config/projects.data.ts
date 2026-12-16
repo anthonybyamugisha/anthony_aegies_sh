@@ -21,20 +21,20 @@ export const projects: Project[] = [
     demo: '',
   },
   {
-    title: 'AutoInsight',
-    description:
-      'Business Intelligence platform for automated analytics, reporting, and data quality insights.',
-    icon: BarChart3,
-    tags: ['Business Intelligence', 'Data Analysis', 'Automation'],
-    github: '',
-    demo: '',
-  },
-  {
     title: 'System Vulnerability Tracker',
     description:
       'Developed Power BI dashboard pages for high level vulnerability monitoring. The different pages used general status categories, severity levels, cards, charts, slicers, and tables to support monitoring without exposing confidential vulnerability records.',
     icon: ShieldAlert,
     tags: ['Power BI', 'Dashboards', 'Vulnerability Management', 'Data Analysis'],
+    github: '',
+    demo: '',
+  },
+  {
+    title: 'AutoInsight',
+    description:
+      'Business Intelligence platform for automated analytics, reporting, and data quality insights.',
+    icon: BarChart3,
+    tags: ['Business Intelligence', 'Data Analysis', 'Automation'],
     github: '',
     demo: '',
   },
