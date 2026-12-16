@@ -5,7 +5,7 @@ import {
   Route,
   useLocation,
 } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import BackgroundFx from './components/layout/BackgroundFx';
@@ -50,26 +50,23 @@ const AnimatedRoutes = () => {
   const animate = reduced
     ? { opacity: 1, y: 0, transition: { duration: 0 } }
     : { opacity: 1, y: 0, transition: { duration: 0.38, delay: 0.16, ease: EASE_OUT } };
-  const exit = reduced
-    ? { opacity: 1, transition: { duration: 0 } }
-    : { opacity: 0, scale: 1.02, transition: { duration: 0.18, ease: 'easeIn' } };
-
+  // Route changes are covered by the RouteTransition wipe, so pages animate in
+  // on mount. An outer AnimatePresence mode="wait" previously stalled here with
+  // lazy Suspense routes, leaving the old page on screen after the URL changed.
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={location.pathname} className="page-fx" initial={initial} animate={animate} exit={exit}>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes location={location}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/skills" element={<SkillsPage />} />
-            <Route path="/certs" element={<CertsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <motion.div key={location.pathname} className="page-fx" initial={initial} animate={animate}>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/certs" element={<CertsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </motion.div>
   );
 };
 
