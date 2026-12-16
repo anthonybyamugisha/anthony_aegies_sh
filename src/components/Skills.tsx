@@ -26,9 +26,21 @@ const Skills = () => {
               <div className="hud-panel p-6 h-full">
                 <p className="hud-label mb-6">// proficiency</p>
                 <div className="space-y-5">
-                  {proficiency.map((skill, index) => (
-                    <SkillBar key={skill.name} skill={skill} index={index} />
-                  ))}
+                  {proficiency.map((skill, index) => {
+                    const showGroup = Boolean(
+                      skill.group && skill.group !== proficiency[index - 1]?.group
+                    );
+                    return (
+                      <div key={skill.name}>
+                        {showGroup && (
+                          <p className="hud-label mb-3">
+                            // {skill.group?.toLowerCase()}
+                          </p>
+                        )}
+                        <SkillBar skill={skill} index={index} />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </Reveal>
