@@ -212,3 +212,24 @@ users need an equivalent redirect.
 
 Note that the Vite dev server and most static hosts return HTTP 200 for unknown paths, so the 404
 page is client-side only — check it renders by visiting a bogus URL directly.
+
+### AWS Amplify Hosting: SPA rewrite for deep links
+
+Amplify Hosting serves static files only, so opening `/projects`, `/certs`, `/achievements` or a
+case-study URL directly (or refreshing the page) returns Amplify's 404 before React loads. The SPA
+rewrite rule lives in the Amplify console, not in this repo. Add it once under
+**Hosting → Rewrites and redirects → Manage redirects** (JSON editor), then redeploy:
+
+```json
+[
+  {
+    "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|jpeg|js|mjs|png|txt|svg|woff|woff2|ttf|map|json|webp|avif|pdf)$)([^.]+$)/>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  }
+]
+```
+
+Keep the existing default 404 rule below it. To verify, open a private window and paste a deep
+link such as `https://anthony-aegies-sh.amplify.app/projects`.
