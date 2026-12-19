@@ -42,13 +42,12 @@ export const site = {
   firstName: 'Anthony',
   username: 'anthony',
   brand: 'Anthony Aegies',
-  role: 'Junior SOC Analyst',
+  role: 'Computer Science Student',
+  headline: 'Computer Science, Makerere University · Security, data and software',
+  headlineSubline:
+    "Final-year student with First Class standing. I've worked in information security at Centenary Bank, built Power BI reporting, trained machine-learning models and built a full-stack Android and Django app. Looking for a graduate trainee role across technology, data and risk.",
   greeting: "Hello, I'm",
   tagline: 'Detecting threats, hunting through logs, and turning raw data into decisions.',
-  description: [
-    'Final-year Computer Science student at Makerere University, focused on cybersecurity, security operations and threat detection.',
-    'I work through SIEM log analysis and incident response exercises, turning raw data into clear Power BI dashboards while building my understanding of cloud security and AI security.',
-  ],
   status: 'ONLINE',
   systemStatus: 'SECURE',
   availability: 'Available for opportunities',

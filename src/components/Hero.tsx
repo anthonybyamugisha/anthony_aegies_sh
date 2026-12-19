@@ -65,18 +65,13 @@ const Hero = () => {
               {site.name}
             </h1>
 
-            <p className="mb-6">
-              <span className="text-gray-500">I'm a </span>
-              <span className="text-neon font-medium">{site.role}</span>
+            <p className="mb-4 text-sm sm:text-base font-medium leading-snug text-gray-200">
+              {site.headline}
             </p>
 
-            <div className="space-y-1 mb-9">
-              {site.description.map((line) => (
-                <p key={line} className="text-sm text-gray-500 leading-relaxed max-w-xl mx-auto md:mx-0">
-                  {line}
-                </p>
-              ))}
-            </div>
+            <p className="mb-9 text-sm text-gray-500 leading-relaxed max-w-xl mx-auto md:mx-0">
+              {site.headlineSubline}
+            </p>
 
             <div className="flex flex-wrap gap-3 justify-center md:justify-start">
               {heroCtas.map((cta) => (
