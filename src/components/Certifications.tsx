@@ -65,7 +65,6 @@ const Certifications = ({ limit, showFilters = false, index = '04' }: Certificat
             index={index}
             title="Certifications"
             icon={Award}
-            subtitle="Vendor certifications and exam progress, separated from completed courses."
             action={
               <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-600 tabular-nums">
                 <span>
