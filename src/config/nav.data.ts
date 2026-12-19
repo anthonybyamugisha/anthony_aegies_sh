@@ -18,11 +18,11 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { to: '/', label: 'Home', icon: Home },
-  { to: '/achievements', label: 'Achievements', icon: Trophy },
-  { to: '/experience', label: 'Experience', icon: Briefcase },
   { to: '/projects', label: 'Projects', icon: FolderGit2 },
+  { to: '/experience', label: 'Experience', icon: Briefcase },
   { to: '/skills', label: 'Skills', icon: Cpu },
   { to: '/certs', label: 'Certs', icon: Award },
+  { to: '/achievements', label: 'Achievements', icon: Trophy },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];
 

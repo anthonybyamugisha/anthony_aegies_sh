@@ -17,8 +17,8 @@ const ExperiencePage = () => {
 
             <div className="mt-10 sm:mt-12">
               <SectionNav
-                prev={{ label: 'Achievements', to: '/achievements' }}
-                next={{ label: 'Projects', to: '/projects' }}
+                prev={{ label: 'Projects', to: '/projects' }}
+                next={{ label: 'Skills', to: '/skills' }}
               />
             </div>
           </div>
