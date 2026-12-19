@@ -1,12 +1,18 @@
-import { Shield, Code, Terminal, Database, BarChart3, Wrench, Globe, Radar, Cloud, Workflow } from 'lucide-react';
+import {
+  Shield,
+  Code,
+  Terminal,
+  Database,
+  BarChart3,
+  Wrench,
+  Globe,
+  Cloud,
+  Workflow,
+  Brain,
+  Smartphone,
+  Server,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-
-export interface Skill {
-  name: string;
-  icon: LucideIcon;
-  level: number;
-  group?: string;
-}
 
 export interface SkillGroup {
   title: string;
@@ -14,17 +20,11 @@ export interface SkillGroup {
   items: string[];
 }
 
-export const proficiency: Skill[] = [
-  { name: 'Power BI', icon: BarChart3, level: 75 },
-  { name: 'SIEM & Log Analysis', icon: Shield, level: 70 },
-  { name: 'Linux', icon: Terminal, level: 70 },
-  { name: 'SQL', icon: Database, level: 65 },
-  { name: 'Power Automate', icon: Workflow, level: 65 },
-  { name: 'Threat Detection', icon: Radar, level: 65 },
-  { name: 'Python', icon: Code, level: 60 },
-  { name: 'AWS', icon: Cloud, level: 55, group: 'Cloud Computing' },
-  { name: 'Azure', icon: Cloud, level: 50, group: 'Cloud Computing' },
-];
+export interface ExposureArea {
+  title: string;
+  icon: LucideIcon;
+  items: string[];
+}
 
 export const skillGroups: SkillGroup[] = [
   { title: 'Languages', icon: Code, items: ['Python', 'SQL'] },
@@ -41,8 +41,47 @@ export const skillGroups: SkillGroup[] = [
   { title: 'Tools', icon: Wrench, items: ['Power Automate', 'Git', 'GitHub', 'VS Code'] },
 ];
 
+// Broader domains I have worked in or studied alongside my core security focus.
+export const exposureAreas: ExposureArea[] = [
+  {
+    title: 'Machine Learning & AI',
+    icon: Brain,
+    items: ['Model training', 'Data preprocessing', 'Prediction & evaluation'],
+  },
+  {
+    title: 'Cloud Computing',
+    icon: Cloud,
+    items: ['AWS', 'Azure'],
+  },
+  {
+    title: 'Mobile App Development',
+    icon: Smartphone,
+    items: ['Flutter', 'Android'],
+  },
+  {
+    title: 'Backend Development',
+    icon: Server,
+    items: ['Django', 'Python', 'MySQL'],
+  },
+  {
+    title: 'Data Analysis',
+    icon: BarChart3,
+    items: ['Excel', 'Power BI', 'Pandas', 'NumPy'],
+  },
+  {
+    title: 'Cybersecurity & SIEM',
+    icon: Shield,
+    items: ['Wazuh', 'Splunk', 'Threat Detection', 'Incident Response'],
+  },
+  {
+    title: 'Workflow Automation',
+    icon: Workflow,
+    items: ['Power Automate'],
+  },
+];
+
 export const skillStats = {
   groups: skillGroups.length,
   tools: skillGroups.reduce((total, group) => total + group.items.length, 0),
-  tracked: proficiency.length,
+  exposureAreas: exposureAreas.length,
 };
