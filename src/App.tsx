@@ -16,6 +16,7 @@ import HomePage from './pages/HomePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectCaseStudyPage = lazy(() => import('./pages/ProjectCaseStudyPage'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 const CertsPage = lazy(() => import('./pages/CertsPage'));
 const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
@@ -61,6 +62,7 @@ const AnimatedRoutes = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/certs" element={<CertsPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
