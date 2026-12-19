@@ -1,11 +1,16 @@
 import { GraduationCap, School, BookOpen, Building2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+export type CertificationKind = 'certification' | 'course';
+
+export type CertificationStatus = 'CERTIFIED' | 'COMPLETED' | 'IN PROGRESS' | 'PLANNED';
+
 export interface Certification {
+  kind: CertificationKind;
   name: string;
   code: string;
   issuer: string;
-  status: 'IN PROGRESS' | 'CERTIFIED' | 'PLANNED';
+  status: CertificationStatus;
   year: string;
   focus: string[];
   credentialUrl?: string;
@@ -25,21 +30,9 @@ export interface TimelineEntry {
 }
 
 export const certifications: Certification[] = [
+  // Vendor certifications and exams
   {
-    name: 'CompTIA Security+ Cert Prep',
-    code: 'SY0-708',
-    issuer: 'LinkedIn Learning',
-    status: 'CERTIFIED',
-    year: 'Jul 2026',
-    focus: [
-      'Security fundamentals and threats',
-      'Risk management and governance',
-      'Technologies and operations',
-    ],
-    credentialUrl:
-      'https://www.linkedin.com/learning/certificates/e810450c8b822e6a2ddae11d1197589c95252e28417db90e4b4a735156715e21?trk=share_certificate&contentTrackingId=J0r8DU0FTB61z%2BtyIV96MQ%3D%3D&viewName=premium-nav-upsell-text&upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product',
-  },
-  {
+    kind: 'certification',
     name: 'Introduction to Networks',
     code: '',
     issuer: 'Cisco Networking Academy',
@@ -55,10 +48,55 @@ export const certifications: Certification[] = [
       'https://www.netacad.com/certificates?issuanceId=64f07ace-4814-4b0a-8b7f-13235bd9664b',
   },
   {
+    kind: 'certification',
+    name: 'CompTIA Security+',
+    code: 'SY0-701',
+    issuer: 'CompTIA',
+    status: 'IN PROGRESS',
+    year: '2026',
+    focus: ['Security fundamentals', 'Threat management', 'Security operations'],
+  },
+  {
+    kind: 'certification',
+    name: 'CompTIA CySA+',
+    code: '',
+    issuer: 'CompTIA',
+    status: 'PLANNED',
+    year: '2026',
+    focus: ['Security operations', 'Threat and vulnerability management', 'Incident response'],
+  },
+  {
+    kind: 'certification',
+    name: 'Splunk Core Certified User',
+    code: '',
+    issuer: 'Splunk',
+    status: 'PLANNED',
+    year: '2026',
+    focus: ['Splunk search fundamentals', 'Data indexing and field extraction', 'Dashboards and reports'],
+  },
+
+  // Completed courses (not vendor certifications)
+  {
+    kind: 'course',
+    name: 'CompTIA Security+ Cert Prep',
+    code: 'SY0-701',
+    issuer: 'LinkedIn Learning',
+    status: 'COMPLETED',
+    year: 'Jul 2026',
+    focus: [
+      'Security fundamentals and threats',
+      'Risk management and governance',
+      'Technologies and operations',
+    ],
+    credentialUrl:
+      'https://www.linkedin.com/learning/certificates/e810450c8b822e6a2ddae11d1197589c95252e28417db90e4b4a735156715e21',
+  },
+  {
+    kind: 'course',
     name: 'Cyber Security Awareness',
     code: '',
     issuer: 'HP LIFE',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: [
       'Common cyber threats and phishing',
@@ -69,10 +107,11 @@ export const certifications: Certification[] = [
     credentialUrl: 'https://www.life-global.org/certificate/77e706b5-db7c-4e99-a88f-bd06da957af3',
   },
   {
+    kind: 'course',
     name: 'Cyber Security in Finance',
     code: '',
     issuer: 'SimpliLearn',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: [
       'Threat landscape in financial services',
@@ -84,10 +123,11 @@ export const certifications: Certification[] = [
       'https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI1NjQ0IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA0Njk2OTVfOTE4MzE1OV8xNzg0MDQ5MzQ1MTQxLnBuZyIsInVzZXJuYW1lIjoiQllBTVVHSVNIQSBBTlRIT05ZIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2F10469695_9183159_1784049345141.png&_branch_match_id=1609108511893625612&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2BMzE81tfRw9jNJsq8rSk1LLSrKzEuPTyrKLy9OLbL1yczLTk3xzAMAdwyMMj8AAAA%3D',
   },
   {
+    kind: 'course',
     name: 'Soft Skills',
     code: 'CERT-000000000252',
     issuer: 'BrighterMonday',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: '2026',
     focus: [
       'Communication and interpersonal skills',
@@ -99,10 +139,11 @@ export const certifications: Certification[] = [
       'https://www.brightermonday.co.ug/certificate/542832be-408f-41dc-8e96-6647f25f62be',
   },
   {
+    kind: 'course',
     name: 'Intro to Splunk',
     code: '',
     issuer: 'Splunk',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: '2026',
     focus: [
       'Splunk interface and core concepts',
@@ -110,22 +151,25 @@ export const certifications: Certification[] = [
       'Data ingestion fundamentals',
       'Dashboards and knowledge objects',
     ],
-    credentialUrl:
-      'https://education.splunk.com/Saba/Web_spf/NA10P2PRD105/app/me/learningeventdetail/cours000000000003416?regId=regdw000000001836950&context=user&learnerId=persn000000001556446&returnurl=catalog%2Fsearch%3FsearchText%3D%22Intro%20to%20Splunk%22%2526selectedTab%3DLEARNINGEVENT%2526_gl%3D1*158fsp1*_gcl_au*ODA0NDcyODEyLjE3OTQ1ODc3Nzc2OS4xNzk0NTg3Nzc5.*FPAU*ODA0NDcyODEyLjE3OTQ1ODc3Nzc2OS4xNzk0NTg3Nzc5.*_ga*NTQ2NzMyNzg3LjE3OTQ1ODc3NzA.*_ga_5EPM2P39FV*czE3OTc0MzYyNTMkbzQkZzEkdDE3OTc0MzY1OTgkajQzJGwwJGg3NzQxMzQ0NTk.*_fplc*YmlOJTJGSFdpZUVwWmdPSVNMZ0hQUmx2NVJSQkxCc3NKQXdkRDF6b3VJb0V4QXhycjJTZ0NCYkFWdE9OS0x1aXlGa3BrQlczWVRJbTRJczZCcFZCOTcwMWNobFVPQzRyOFFFYzI0MllDR1Nua1FQVWsxJTJGV3V4QlpoTXppM1pTZyUzRCUzRA..%2526filter%3D%7B%7D',
+    // The learner-portal URL only opens for the signed-in learner, so serve the
+    // certificate PDF from the site instead.
+    pdfUrl: '/assets/Splunk_Certificate.pdf',
   },
   {
+    kind: 'course',
     name: 'Online Security and Privacy',
     code: '',
     issuer: 'DisasterReady',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: ['Data privacy', 'Risk management', 'Online safety and threat awareness'],
   },
   {
+    kind: 'course',
     name: 'Introduction to ITIL® V4',
     code: '',
     issuer: 'SimpliLearn',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: [
       'Guiding principles and the service value system',
@@ -137,10 +181,11 @@ export const certifications: Certification[] = [
       'https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI0MTg0IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA0OTY4NDNfOTE4MzE1OV8xNzg0NjY1MDI5NzUyLnBuZyIsInVzZXJuYW1lIjpudWxsfQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F7118%2FIntroduction-to-ITIL%25C2%25AE-V4%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1609108511893625612&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVN7AI9swocAoxNEmyrytKTUstKsrMS49PKsovL04tsvXJzMtOTfHMAwAXZ0s2QQAAAA%3D%3D',
   },
   {
+    kind: 'course',
     name: 'Python Programming',
     code: 'CERT-B864FED4',
     issuer: 'OneRoadmap',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: [
       'Syntax, data types and control flow',
@@ -151,10 +196,11 @@ export const certifications: Certification[] = [
     credentialUrl: 'https://www.oneroadmap.io/skills/python/certificate/CERT-B864FED4',
   },
   {
+    kind: 'course',
     name: 'SQL',
     code: 'CERT-C4BDD367',
     issuer: 'OneRoadmap',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Jul 2026',
     focus: [
       'SELECT, filtering and sorting',
@@ -165,10 +211,11 @@ export const certifications: Certification[] = [
     credentialUrl: 'https://www.oneroadmap.io/skills/sql/certificate/CERT-C4BDD367',
   },
   {
+    kind: 'course',
     name: 'Data Science and Analytics',
     code: '',
     issuer: 'HP',
-    status: 'CERTIFIED',
+    status: 'COMPLETED',
     year: 'Dec 2025',
     focus: [
       'Data analysis and interpretation',
@@ -177,30 +224,6 @@ export const certifications: Certification[] = [
       'Privacy and responsible data handling',
     ],
     credentialUrl: 'https://www.life-global.org/certificate/39092993-e762-457a-97e6-39193cfc8163',
-  },
-  {
-    name: 'CompTIA Security+',
-    code: 'SY0-701',
-    issuer: 'CompTIA',
-    status: 'IN PROGRESS',
-    year: '2026',
-    focus: ['Security fundamentals', 'Threat management', 'Security operations'],
-  },
-  {
-    name: 'CompTIA CySA+',
-    code: '',
-    issuer: 'CompTIA',
-    status: 'PLANNED',
-    year: '2026',
-    focus: ['Security operations', 'Threat and vulnerability management', 'Incident response'],
-  },
-  {
-    name: 'Splunk Core Certified User',
-    code: '',
-    issuer: 'Splunk',
-    status: 'PLANNED',
-    year: '2026',
-    focus: ['Splunk search fundamentals', 'Data indexing and field extraction', 'Dashboards and reports'],
   },
 ];
 
@@ -244,7 +267,8 @@ export interface ExperienceEntry {
   duration: string;
   location: string;
   mode: string;
-  description: string;
+  description?: string;
+  highlights?: string[];
   skills: string[];
   skillsNote?: string;
   icon: LucideIcon;
@@ -259,10 +283,12 @@ export const experience: ExperienceEntry[] = [
     duration: '3 mos',
     location: 'Mapeera Main Branch, Kampala, Uganda',
     mode: 'On-site',
-    description:
-      'Information security assurance internship working on cybersecurity monitoring, analysis and reporting.',
-    skills: ['Cybersecurity', 'Microsoft Power BI'],
-    skillsNote: '+10 skills',
+    highlights: [
+      'Built Power BI pages tracking open vulnerabilities by severity and status for the information security team.',
+      'Used general status categories, severity levels, cards, charts, slicers and tables so dashboards supported monitoring without exposing confidential vulnerability records.',
+      'Contributed to cybersecurity monitoring, analysis and reporting across the assurance team.',
+    ],
+    skills: ['Cybersecurity', 'Microsoft Power BI', 'Vulnerability Management'],
     icon: Building2,
   },
   {
@@ -280,7 +306,14 @@ export const experience: ExperienceEntry[] = [
   },
 ];
 
+const vendorCertifications = certifications.filter((cert) => cert.kind === 'certification');
+const completedCourses = certifications.filter((cert) => cert.kind === 'course');
+
 export const timelineStats = {
   certifications: certifications.length,
-  certified: certifications.filter((cert) => cert.status === 'CERTIFIED').length,
+  certified: vendorCertifications.filter((cert) => cert.status === 'CERTIFIED').length,
+  inProgress: vendorCertifications.filter((cert) => cert.status === 'IN PROGRESS').length,
+  planned: vendorCertifications.filter((cert) => cert.status === 'PLANNED').length,
+  courses: completedCourses.length,
+  coursesCompleted: completedCourses.filter((cert) => cert.status === 'COMPLETED').length,
 };
