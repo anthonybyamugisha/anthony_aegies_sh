@@ -69,11 +69,6 @@ export const exposureAreas: ExposureArea[] = [
     items: ['Excel', 'Power BI', 'Pandas', 'NumPy'],
   },
   {
-    title: 'Cybersecurity & SIEM',
-    icon: Shield,
-    items: ['Wazuh', 'Splunk', 'Threat Detection', 'Incident Response'],
-  },
-  {
     title: 'Workflow Automation',
     icon: Workflow,
     items: ['Power Automate'],
