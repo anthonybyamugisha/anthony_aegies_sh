@@ -54,7 +54,7 @@ export const achievementCategories: AchievementCategory[] = [
       {
         title: 'Way Forward Youth Africa Essay Competition',
         description:
-          'Secured 1st place with 95% in the competition themed "Tobacco Taxation: Pathways to a Tobacco-Free Uganda." My essay, "Tobacco Smoking as a Tool for Reducing Consumption and Generating Public Health Revenue in Uganda," approached tobacco taxation from a computer science perspective, exploring how data analysis, digital systems and machine learning can support smarter tax policy, predict behaviour and strengthen public health.',
+          'Secured 1st place with 95% in the competition themed "Tobacco Taxation: Pathways to a Tobacco-Free Uganda." My essay, "Tobacco Taxation as a Tool for Reducing Consumption and Generating Public Health Revenue in Uganda," approached tobacco taxation from a computer science perspective, exploring how data analysis, digital systems and machine learning can support smarter tax policy, predict behaviour and strengthen public health.',
         institution: 'Way Forward Youth Africa',
         highlight: '1st place · 95%',
         icon: Trophy,
