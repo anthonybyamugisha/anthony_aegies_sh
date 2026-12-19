@@ -225,9 +225,25 @@ const About = () => {
                         </span>
                       </p>
 
-                      <p className="mt-4 flex-1 text-sm text-gray-600 leading-relaxed">
-                        {entry.description}
-                      </p>
+                      {entry.description && (
+                        <p className="mt-4 flex-1 text-sm text-gray-600 leading-relaxed">
+                          {entry.description}
+                        </p>
+                      )}
+
+                      {entry.highlights && entry.highlights.length > 0 && (
+                        <ul className="mt-4 flex-1 space-y-2">
+                          {entry.highlights.map((highlight) => (
+                            <li
+                              key={highlight}
+                              className="flex items-start gap-2.5 text-sm text-gray-500 leading-relaxed"
+                            >
+                              <span className="mt-0.5 text-neon">&gt;</span>
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
                       <div className="mt-5 flex flex-wrap gap-1.5 border-t border-neon/10 pt-4">
                         {entry.skills.map((skill) => (
