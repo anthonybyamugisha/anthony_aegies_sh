@@ -5,6 +5,7 @@ import {
   Award,
   Trophy,
   Mail,
+  Briefcase,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -18,6 +19,7 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/achievements', label: 'Achievements', icon: Trophy },
+  { to: '/experience', label: 'Experience', icon: Briefcase },
   { to: '/projects', label: 'Projects', icon: FolderGit2 },
   { to: '/skills', label: 'Skills', icon: Cpu },
   { to: '/certs', label: 'Certs', icon: Award },

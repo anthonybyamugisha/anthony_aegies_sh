@@ -1,4 +1,5 @@
 export const routePreload: Record<string, () => Promise<unknown>> = {
+  '/experience': () => import('../pages/ExperiencePage'),
   '/projects': () => import('../pages/ProjectsPage'),
   '/skills': () => import('../pages/SkillsPage'),
   '/certs': () => import('../pages/CertsPage'),

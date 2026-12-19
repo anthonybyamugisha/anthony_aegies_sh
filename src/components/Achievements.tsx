@@ -115,7 +115,7 @@ const Achievements = ({ index = '05' }: AchievementsProps) => {
           <div className="mt-10 sm:mt-12">
             <SectionNav
               prev={{ label: 'Home', to: '/' }}
-              next={{ label: 'Contact', to: '/contact' }}
+              next={{ label: 'Experience', to: '/experience' }}
             />
           </div>
         </div>

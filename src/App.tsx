@@ -15,6 +15,7 @@ import RouteTransition from './components/layout/RouteTransition';
 import ThemeTransition from './components/layout/ThemeTransition';
 import HomePage from './pages/HomePage';
 
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ProjectCaseStudyPage = lazy(() => import('./pages/ProjectCaseStudyPage'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
@@ -61,6 +62,7 @@ const AnimatedRoutes = () => {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<Navigate to="/achievements" replace />} />
+          <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/skills" element={<SkillsPage />} />
