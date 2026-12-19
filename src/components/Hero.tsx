@@ -65,11 +65,11 @@ const Hero = () => {
               {site.name}
             </h1>
 
-            <p className="mb-4 text-sm sm:text-base font-medium leading-snug text-gray-200">
+            <p className="mb-4 text-base sm:text-lg font-semibold leading-snug text-neon neon-text">
               {site.headline}
             </p>
 
-            <p className="mb-9 text-sm text-gray-500 leading-relaxed max-w-xl mx-auto md:mx-0">
+            <p className="mb-9 text-sm text-gray-400 leading-relaxed max-w-xl mx-auto md:mx-0">
               {site.headlineSubline}
             </p>
 
