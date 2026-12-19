@@ -45,7 +45,7 @@ export const site = {
   role: 'Computer Science Student',
   headline: 'Computer Science, Makerere University · Security, data and software',
   headlineSubline:
-    "Final-year student with First Class standing. I've worked in information security at Centenary Bank, built Power BI reporting, trained machine-learning models and built a full-stack Android and Django app. Looking for a graduate trainee role across technology, data and risk.",
+    "Final-year student with First Class standing. I've worked in information security at Centenary Bank, built Power BI reporting, trained machine-learning models and built full-stack Android and Django apps. Looking for a graduate trainee role across technology, data and risk.",
   greeting: "Hello, I'm",
   tagline: 'Detecting threats, hunting through logs, and turning raw data into decisions.',
   status: 'ONLINE',
