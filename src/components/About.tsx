@@ -174,7 +174,7 @@ const About = () => {
           </div>
 
           <div className="mt-12 sm:mt-16">
-            <SectionNav prev={{ label: 'About', to: '#about' }} />
+            <SectionNav prev={{ label: 'Home', to: '#home' }} />
 
             <SectionHeading
               index="01.1"

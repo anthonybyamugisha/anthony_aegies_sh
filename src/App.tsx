@@ -3,6 +3,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -14,7 +15,6 @@ import RouteTransition from './components/layout/RouteTransition';
 import ThemeTransition from './components/layout/ThemeTransition';
 import HomePage from './pages/HomePage';
 
-const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ProjectCaseStudyPage = lazy(() => import('./pages/ProjectCaseStudyPage'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
@@ -60,7 +60,7 @@ const AnimatedRoutes = () => {
       <Suspense fallback={<RouteFallback />}>
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about" element={<Navigate to="/achievements" replace />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/skills" element={<SkillsPage />} />

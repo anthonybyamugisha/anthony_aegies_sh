@@ -1,6 +1,5 @@
 import {
   Home,
-  User,
   FolderGit2,
   Cpu,
   Award,
@@ -18,11 +17,10 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { to: '/', label: 'Home', icon: Home },
-  { to: '/about', label: 'About', icon: User },
+  { to: '/achievements', label: 'Achievements', icon: Trophy },
   { to: '/projects', label: 'Projects', icon: FolderGit2 },
   { to: '/skills', label: 'Skills', icon: Cpu },
   { to: '/certs', label: 'Certs', icon: Award },
-  { to: '/achievements', label: 'Achievements', icon: Trophy },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];
 

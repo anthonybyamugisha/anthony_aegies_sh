@@ -6,7 +6,7 @@ import { site, heroCtas, hasAvatar } from '../config/site.data';
 const Hero = () => {
   return (
     <section
-      id="about"
+      id="home"
       className="relative min-h-[calc(100vh-3.5rem)] min-h-[calc(100dvh-3.5rem)] flex items-center pt-14 pb-24 sm:py-20"
     >
       <div className="px-6 sm:px-9 w-full">

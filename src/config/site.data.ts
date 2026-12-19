@@ -5,7 +5,7 @@ import {
   Phone,
   MessageCircle,
   FolderGit2,
-  User,
+  Trophy,
   Download,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -199,6 +199,6 @@ export const heroCtas: HeroCta[] = [
   { label: 'View Projects', to: '/projects', icon: FolderGit2, variant: 'primary' },
   hasResume
     ? { label: 'Download Resume', to: '', href: site.resumeUrl, icon: Download, variant: 'outline' }
-    : { label: 'About Me', to: '/about', icon: User, variant: 'outline' },
+    : { label: 'View Achievements', to: '/achievements', icon: Trophy, variant: 'outline' },
   { label: 'Get in Touch', to: '/contact', icon: Mail, variant: 'muted' },
 ];
